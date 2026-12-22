@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'SF Pro Text';
+  src: url('../assets/fonts/sf-pro-text.woff2?v=2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --vante-bg: #0a0a0b;
+  --vante-ink: #f4f1ea;
+  --vante-mid: #8d8b86;
+  --vante-line: rgba(244, 241, 234, 0.14);
+  --font-display: 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom sleek dark pill scrollbar (Chromium / WebKit + Firefox fallback) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(244, 241, 234, 0.24);
+  border-radius: 999px;
+  border: 3px solid #0a0a0b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(244, 241, 234, 0.46);
+}
+
+::-webkit-scrollbar-corner {
+  background: #0a0a0b;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 18px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(244, 241, 234, 0.22);
+  border-radius: 999px;
+  border: 2px solid #0e0e11;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(244, 241, 234, 0.42);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(244, 241, 234, 0.26) #0a0a0b;
+  }
+}
+
+html,
+body {
+  background-color: var(--vante-bg);
+  color: var(--vante-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(244, 241, 234, 0.9);
+  color: #0a0a0b;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(244, 241, 234, 0.85);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.jack-gradient-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--vante-ink);
+}
+
+/* ==========================================================================
+   Vante 3D WebGL Ribbon Hero — SF Pro Text Semibold typography
+   ========================================================================== */
+.vante-track {
+  height: 410vh;
+  position: relative;
+}
+
+.vante-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: transparent;
+}
+
+.vante-hl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 7.8vw, 138px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vante-l1 {
+  top: calc(50% - 1.16em);
+}
+
+.vante-l2 {
+  top: calc(50% + 0.2em);
+}
+
+.vante-l1 span,
+.vante-l2 span {
+  display: inline-block;
+}
+
+.vante-l1 span {
+  margin-right: 11vw;
+}
+
+.vante-l2 span {
+  margin-left: 11vw;
+}
+
+.vante-cap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 22em;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.76vw, 12.5px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vante-ink);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vante-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 3;
+}
+
+.vante-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 38%;
+  background: linear-gradient(rgba(244, 241, 234, 0.07), rgba(244, 241, 234, 0));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vante-top {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.vante-logo {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--vante-ink);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.vante-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.vante-nav-link {
+  padding: 0 12px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(244, 241, 234, 0.9);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.75);
+  text-decoration: none;
+  transition: color 0.18s, background-color 0.18s;
+}
+
+.vante-nav-link:hover {
+  color: var(--vante-ink);
+  background: rgba(10, 10, 11, 0.45);
+}
+
+.vante-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 15px;
+  border: 1px solid rgba(244, 241, 234, 0.35);
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.6);
+  backdrop-filter: blur(8px);
+  color: var(--vante-ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.16s;
+}
+
+.vante-pill-btn:hover {
+  background: var(--vante-ink);
+  color: var(--vante-bg);
+}
+
+.vante-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.vante-bot {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: rgba(244, 241, 234, 0.82);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.vante-bot a {
+  color: rgba(244, 241, 234, 0.88);
+  text-decoration: none;
+  pointer-events: auto;
+  transition: color 0.18s;
+}
+
+.vante-bot a:hover {
+  color: var(--vante-ink);
+}
+
+.vante-cursor-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 14px;
+  background: var(--vante-ink);
+  color: var(--vante-bg);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s;
+  white-space: nowrap;
+  z-index: 20;
+}
+
+@media (max-width: 760px) {
+  .vante-l1 span {
+    margin-right: 6vw;
+  }
+  .vante-l2 span {
+    margin-left: 6vw;
+  }
+  .vante-top {
+    left: 18px;
+    right: 18px;
+    top: 18px;
+  }
+  .vante-nav-link {
+    display: none;
+  }
+  .vante-bot {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    font-size: 12px;
+  }
+}

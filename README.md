@@ -1,73 +1,28 @@
-# React + TypeScript + Vite
+# Егор Малахов — Портфолио (`malakhov.site`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Персональный сайт-портфолио (`RU` / `EN`): фронтенд-разработка, интерфейсы, веб-продукты и промо-графика.
 
-Currently, two official plugins are available:
+- **Сайт:** https://malakhov.site
+- **Telegram:** [@Akibayashi](https://t.me/Akibayashi)
+- **GitHub:** [github.com/N1LSF](https://github.com/N1LSF)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Стек
 
-## React Compiler
+- React 19 + TypeScript + Vite 6
+- Tailwind CSS v4
+- Three.js / WebGL2 (3D-лента в Hero и шейдерный фон)
+- Motion (`motion/react`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Контент и проекты
 
-## Expanding the ESLint configuration
+Все тексты, список навыков и карточки проектов собраны в файле `src/data/portfolio.ts`, скриншоты проектов лежат в `public/projects/`, фото профиля — `public/avatar.jpg`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Локальный запуск и сборка
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Деплой на GitHub Pages (`malakhov.site`) запускается автоматически через `.github/workflows/deploy.yml` при пуше в ветку `main`.
