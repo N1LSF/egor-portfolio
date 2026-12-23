@@ -285,9 +285,10 @@ export const VanteRibbonHero: React.FC<Props> = ({
     let target = 0;
     let p = 0;
     const readScroll = () => {
-      if (!trackEl) return;
+      if (!trackEl || !stageEl) return;
       const rect = trackEl.getBoundingClientRect();
-      const scrollable = Math.max(trackEl.offsetHeight - window.innerHeight, 1);
+      const stageH = stageEl.clientHeight || window.innerHeight;
+      const scrollable = Math.max(trackEl.offsetHeight - stageH, 1);
       target = clamp(-rect.top / scrollable);
     };
     window.addEventListener('scroll', readScroll, { passive: true });
@@ -350,7 +351,7 @@ export const VanteRibbonHero: React.FC<Props> = ({
 
     function renderFrame() {
       const pp = p;
-      const run = mix(0, 78, span(pp, 0, 0.56));
+      const run = mix(0, asp < 0.9 ? 115 : 78, span(pp, 0, 0.56));
 
       if (l1Ref.current) {
         l1Ref.current.style.transform = `translate3d(${run}vw, 0, 0)`;
@@ -397,11 +398,11 @@ export const VanteRibbonHero: React.FC<Props> = ({
 
     let hoveredCard: CardObj | null = null;
 
-    const handlePointerMove = (e: PointerEvent) => {
-      if (!stageEl || !nameRef.current) return;
+    const hitTest = (clientX: number, clientY: number): { hit: CardObj | null; lx: number; ly: number } => {
+      if (!stageEl) return { hit: null, lx: 0, ly: 0 };
       const bounds = stageEl.getBoundingClientRect();
-      const lx = e.clientX - bounds.left;
-      const ly = e.clientY - bounds.top;
+      const lx = clientX - bounds.left;
+      const ly = clientY - bounds.top;
 
       let hit: CardObj | null = null;
       if (p > 0.74) {
@@ -417,6 +418,13 @@ export const VanteRibbonHero: React.FC<Props> = ({
           }
         }
       }
+      return { hit, lx, ly };
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!stageEl || !nameRef.current) return;
+      if (e.pointerType !== 'mouse') return;
+      const { hit, lx, ly } = hitTest(e.clientX, e.clientY);
       hoveredCard = hit;
       stageEl.style.cursor = hit ? 'pointer' : 'default';
       nameRef.current.style.opacity = hit ? '1' : '0';
@@ -432,9 +440,12 @@ export const VanteRibbonHero: React.FC<Props> = ({
       if (nameRef.current) nameRef.current.style.opacity = '0';
     };
 
-    const handleClick = () => {
-      if (hoveredCard) {
-        onSelectRef.current(hoveredCard.project);
+    const handleClick = (e: MouseEvent) => {
+      const targetEl = e.target as HTMLElement | null;
+      if (targetEl?.closest('header, footer, a, button')) return;
+      const hit = hoveredCard ?? hitTest(e.clientX, e.clientY).hit;
+      if (hit) {
+        onSelectRef.current(hit.project);
       }
     };
 

@@ -30,7 +30,7 @@ export const ScrollRevealParagraph: React.FC<{ text: string }> = ({ text }) => {
   return (
     <p
       ref={ref}
-      className="mx-auto max-w-3xl text-center text-2xl leading-[1.4] font-medium tracking-tight text-[#f4f1ea] sm:text-3xl md:text-[36px]"
+      className="mx-auto max-w-3xl text-center text-xl leading-[1.42] font-medium tracking-tight text-[#f4f1ea] sm:text-3xl md:text-[36px]"
     >
       {chars.map((ch, i) => {
         const start = i / chars.length;
@@ -113,10 +113,10 @@ export const CapabilitiesSheet: React.FC<{ locale: Locale }> = ({ locale }) => {
 
       <section
         id="capabilities"
-        className="relative z-20 rounded-[40px] bg-[#f4f1ea] px-5 py-20 text-[#0a0a0b] shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:rounded-[52px] sm:px-8 md:rounded-[64px] md:px-10 md:py-28"
+        className="relative z-20 rounded-[28px] bg-[#f4f1ea] px-4 py-14 text-[#0a0a0b] shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:rounded-[48px] sm:px-8 sm:py-20 md:rounded-[64px] md:px-10 md:py-28"
       >
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-display mb-14 text-center text-4xl leading-none font-bold tracking-tight sm:mb-20 sm:text-6xl md:text-7xl">
+          <h2 className="font-display mb-10 text-center text-3xl leading-none font-bold tracking-tight sm:mb-20 sm:text-6xl md:text-7xl">
             {locale === 'ru' ? 'Чем занимаюсь' : 'What I do'}
           </h2>
 
@@ -132,9 +132,9 @@ export const CapabilitiesSheet: React.FC<{ locale: Locale }> = ({ locale }) => {
                   delay: idx * 0.08,
                   ease: [0.25, 0.1, 0.25, 1],
                 }}
-                className="flex flex-col justify-between gap-6 py-8 sm:py-11 md:flex-row md:items-center md:gap-12"
+                className="flex flex-col justify-between gap-3.5 py-6 sm:gap-6 sm:py-11 md:flex-row md:items-center md:gap-12"
               >
-                <span className="font-display text-4xl leading-none font-bold tracking-tight text-[#0a0a0b] sm:text-6xl md:w-48 md:text-7xl">
+                <span className="font-display text-3xl leading-none font-bold tracking-tight text-[#0a0a0b] sm:text-6xl md:w-48 md:text-7xl">
                   {row.num}
                 </span>
 

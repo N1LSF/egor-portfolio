@@ -78,7 +78,7 @@ export const App: React.FC = () => {
   );
 
   return (
-    <div id="top" className="relative min-h-screen text-[#f4f1ea]">
+    <div id="top" className="relative min-h-[100svh] text-[#f4f1ea]">
       <AnimatedGradient
         config={{ preset: 'Prism' }}
         style={{
@@ -107,11 +107,11 @@ export const App: React.FC = () => {
 
         <footer
           id="contact"
-          className="relative z-10 bg-transparent px-4 pt-20 pb-14 sm:px-8 md:px-10 md:pt-28"
+          className="relative z-10 bg-transparent px-4 pt-16 pb-[calc(3rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-20 md:px-10 md:pt-28"
         >
           <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <h2 className="jack-gradient-heading text-4xl leading-none font-bold tracking-tight sm:text-6xl md:text-7xl">
+            <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
+              <h2 className="jack-gradient-heading text-3xl leading-none font-bold tracking-tight sm:text-6xl md:text-7xl">
                 {UI_COPY.contact.heading[locale]}
               </h2>
 

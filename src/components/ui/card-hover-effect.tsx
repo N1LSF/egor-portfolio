@@ -18,10 +18,14 @@ export const HoverEffect: React.FC<{
 }> = ({ items, className }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
+  const canHover = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   return (
     <div
       className={cn(
-        'grid grid-cols-1 gap-2 py-6 md:grid-cols-3',
+        'grid grid-cols-1 gap-2 py-4 sm:py-6 md:grid-cols-3',
         className
       )}
     >
@@ -46,20 +50,20 @@ export const HoverEffect: React.FC<{
               )}
             </AnimatePresence>
 
-            <div className="relative z-20 flex h-full w-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#f4f1ea]/16 bg-[#0c0c10]/80 p-6 backdrop-blur-md transition-colors group-hover:border-[#f4f1ea]/40 md:p-8">
+            <div className="relative z-20 flex h-full w-full flex-col justify-between overflow-hidden rounded-[22px] border border-[#f4f1ea]/16 bg-[#0c0c10]/80 p-5 backdrop-blur-md transition-[border-color,transform] duration-150 group-hover:border-[#f4f1ea]/40 group-active:scale-[0.985] group-active:border-[#f4f1ea]/35 sm:rounded-[24px] sm:p-6 md:p-8">
               <div>
                 <span className="text-xs font-medium text-[#8d8b86]">
                   {item.label}
                 </span>
-                <h4 className="font-display mt-3 text-xl font-semibold tracking-tight text-[#f4f1ea]">
+                <h4 className="font-display mt-2.5 break-words text-lg font-semibold tracking-tight text-[#f4f1ea] sm:mt-3 sm:text-xl">
                   {item.title}
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#8d8b86]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#8d8b86] sm:mt-3">
                   {item.description}
                 </p>
               </div>
 
-              <div className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#f4f1ea]">
+              <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#f4f1ea] sm:mt-8">
                 <span>{item.actionLabel}</span>
                 <span className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5">
                   ↗
@@ -76,8 +80,8 @@ export const HoverEffect: React.FC<{
               href={item.href}
               target="_blank"
               rel="noreferrer"
-              className="group relative block h-full w-full p-2"
-              onMouseEnter={() => setHoveredIndex(idx)}
+              className="group relative block h-full w-full p-1 sm:p-2"
+              onMouseEnter={() => canHover() && setHoveredIndex(idx)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
               {inner}
@@ -90,8 +94,8 @@ export const HoverEffect: React.FC<{
             key={item.id}
             type="button"
             onClick={item.onClick}
-            className="group relative block h-full w-full p-2 text-left"
-            onMouseEnter={() => setHoveredIndex(idx)}
+            className="group relative block h-full w-full p-1 text-left sm:p-2"
+            onMouseEnter={() => canHover() && setHoveredIndex(idx)}
             onMouseLeave={() => setHoveredIndex(null)}
           >
             {inner}

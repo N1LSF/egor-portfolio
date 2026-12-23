@@ -41,7 +41,7 @@ export const WorkModal: React.FC<Props> = ({ project, locale, onClose }) => {
     <AnimatePresence>
       {project && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#050506]/88 p-4 backdrop-blur-xl sm:p-8"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#050506]/88 p-2.5 backdrop-blur-xl sm:items-center sm:p-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -52,20 +52,20 @@ export const WorkModal: React.FC<Props> = ({ project, locale, onClose }) => {
             role="dialog"
             aria-modal="true"
             aria-label={project.title}
-            className="w-full max-w-5xl overflow-hidden rounded-[32px] border border-[#f4f1ea]/20 bg-[#0e0e11] text-[#f4f1ea] shadow-2xl"
+            className="w-full max-w-5xl overflow-hidden rounded-[24px] border border-[#f4f1ea]/20 bg-[#0e0e11] text-[#f4f1ea] shadow-2xl sm:rounded-[32px]"
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="modal-scroll max-h-[88vh] overflow-y-auto p-5 sm:p-8">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#f4f1ea]/12 pb-4">
-                <div>
-                  <div className="text-sm text-[#8d8b86]">
+            <div className="modal-scroll max-h-[88dvh] overflow-y-auto p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:p-8">
+              <div className="mb-4 flex items-start justify-between gap-3 border-b border-[#f4f1ea]/12 pb-4 sm:mb-5 sm:items-center sm:gap-4">
+                <div className="min-w-0">
+                  <div className="text-xs text-[#8d8b86] sm:text-sm">
                     {project.role[locale]}
                   </div>
-                  <h3 className="font-display mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+                  <h3 className="font-display mt-1 text-lg font-semibold tracking-tight sm:text-2xl">
                     {project.title}
                   </h3>
                 </div>
@@ -74,14 +74,14 @@ export const WorkModal: React.FC<Props> = ({ project, locale, onClose }) => {
                   type="button"
                   onClick={onClose}
                   aria-label={UI_COPY.modal.close[locale]}
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[#f4f1ea]/25 px-4 text-sm font-medium text-[#f4f1ea] transition-colors hover:bg-[#f4f1ea] hover:text-[#0a0a0b] active:scale-[0.96]"
+                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#f4f1ea]/25 px-3.5 text-sm font-medium text-[#f4f1ea] transition-colors hover:bg-[#f4f1ea] hover:text-[#0a0a0b] active:scale-[0.96] sm:px-4"
                 >
                   <X size={16} weight="regular" />
-                  <span>{UI_COPY.modal.close[locale]}</span>
+                  <span className="hidden sm:inline">{UI_COPY.modal.close[locale]}</span>
                 </button>
               </div>
 
-              <div className="overflow-hidden rounded-[24px] border border-[#f4f1ea]/12 bg-[#09090b]">
+              <div className="overflow-hidden rounded-[18px] border border-[#f4f1ea]/12 bg-[#09090b] sm:rounded-[24px]">
                 <img
                   src={project.screenshot}
                   alt={project.title}
