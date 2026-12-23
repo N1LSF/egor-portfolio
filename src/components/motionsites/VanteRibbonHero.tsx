@@ -230,6 +230,7 @@ export const VanteRibbonHero: React.FC<Props> = ({
     });
 
     const GZ = 8;
+    const TEX_ASP = CARD_W / CARD_H;
     let W = 1;
     let H = 1;
     let asp = 1;
@@ -245,8 +246,10 @@ export const VanteRibbonHero: React.FC<Props> = ({
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(W, H, false);
       camera.aspect = asp;
-      camera.fov =
+      const rawFov =
         asp < 16 / 9 ? (Math.atan(0.561 / asp) * 360) / Math.PI : FOV;
+      // Keep portrait mobile FOV tighter so the 3D ribbon stays bold and readable
+      camera.fov = asp < 0.9 ? Math.min(rawFov, 64) : rawFov;
       camera.updateProjectionMatrix();
       tanH = Math.tan((camera.fov * Math.PI) / 360);
       cols = asp < 0.9 ? 2 : 3;
@@ -261,18 +264,18 @@ export const VanteRibbonHero: React.FC<Props> = ({
     function grid(i: number) {
       const vh = 2 * GZ * tanH;
       const vw = vh * asp;
-      const gw = vw * (cols === 3 ? 0.76 : 0.88);
+      const gw = vw * (cols === 3 ? 0.76 : 0.96);
       const gap = gw * 0.022;
       const cw = (gw - gap * (cols - 1)) / cols;
-      const ch = cw / (CARD_W / CARD_H);
-      const gh = ch * rows + gap * 1.45 * (rows - 1);
+      const ch = cw / TEX_ASP;
+      const gh = ch * rows + gap * 1.55 * (rows - 1);
       const r = Math.floor(i / cols);
       const c = i % cols;
       const itemsInRow = Math.min(cols, LANDED_COUNT - r * cols);
       const rowW = itemsInRow * cw + Math.max(0, itemsInRow - 1) * gap;
       return {
         x: -rowW / 2 + cw / 2 + c * (cw + gap),
-        y: gh / 2 - ch / 2 - r * (ch + gap * 1.45),
+        y: gh / 2 - ch / 2 - r * (ch + gap * 1.55),
         w: cw,
         h: ch,
         vw,
@@ -301,6 +304,8 @@ export const VanteRibbonHero: React.FC<Props> = ({
     const vp = new THREE.Vector3();
 
     function poseRibbon(c: CardObj, head: number) {
+      c.mat.uniforms.aspect.value = TEX_ASP;
+      c.mat.uniforms.cover.value.set(1, 1);
       const pos = c.geo.attributes.position;
       const centre = head - c.i * STEP;
       for (let iy = 0; iy <= NY; iy += 1) {
@@ -319,6 +324,8 @@ export const VanteRibbonHero: React.FC<Props> = ({
 
     function poseGrid(c: CardObj, q: number) {
       const gRect = grid(c.i);
+      c.mat.uniforms.aspect.value = TEX_ASP;
+      c.mat.uniforms.cover.value.set(1, 1);
       const pos = c.geo.attributes.position;
       const dx = (gRect.c - (cols - 1) / 2) * 1.2;
       const dy = gRect.r < rows / 2 ? 1 : -1;
